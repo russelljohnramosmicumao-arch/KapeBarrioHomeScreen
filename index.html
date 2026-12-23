@@ -43,19 +43,23 @@ main{padding:16px 20px;max-width:1080px}header{margin-bottom:14px}.grid{gap:12px
 .split-shop .tile-cash{background:#e3f0e9;color:#286346;border-color:#54976e}
 @media(max-width:599px){.home-triple{height:clamp(126px,calc((100dvh - 140px)/3),165px);gap:7px}.home-attendance-pair{gap:6px}.home-triple .tile{padding:5px;border-radius:11px}.home-triple .tile strong{font-size:10px}.home-triple .tile-tasks{gap:6px}.home-triple .tile-tasks .desc{font-size:9px}.home-triple .tile .icon{width:27px;height:27px;flex-basis:27px}.home-triple .tile .icon svg{width:19px;height:19px}}
 @media(min-width:600px) and (max-height:520px){.home-triple{height:150px}}
+
+/* Small customer ordering shortcut in the staff footer. */
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-width:0}.online-ordering-link{color:#765a3e;font-size:inherit;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.online-ordering-link:focus-visible{outline:2px solid #bb8437;outline-offset:3px}footer .settings{flex-shrink:0}
 </style>
 <link rel="stylesheet" href="page-tools.css"><link rel="stylesheet" href="sync.css"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261117-home"><link rel="icon" type="image/png" href="./apple-touch-icon.png?v=20261117-home"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kape Bar-Rio"></head>
 <body><main>
 <header><div><div class="brand">Kape’ Bar-Rio</div></div></header>
 <div class="grid" id="apps"></div>
 <p id="notice" role="status" aria-live="polite"></p>
-<footer><span>Kape’ Bar-Rio · Staff home</span><button class="settings" id="configure">Set app links</button></footer>
+<footer><div class="footer-links"><span>Kape’ Bar-Rio · Staff home</span><a id="onlineOrderingLink" class="online-ordering-link" href="https://kape-barrio.pages.dev/online.html" target="_blank" rel="noopener noreferrer">Online Ordering</a></div><button class="settings" id="configure">Set app links</button></footer>
 </main>
 <dialog id="settings"><form id="linksForm"><h2>Connect your apps</h2><p>Enter the full page address for each button. These settings are saved on this browser. Changes here apply only to this browser.</p><div id="fields"></div><p id="error" role="alert"></p><div class="actions"><button type="button" class="cancel" id="restoreDefaults">Restore links</button><button type="button" class="cancel" id="cancel">Cancel</button><button type="submit" class="save">Save links</button></div></form></dialog>
 <script src="sync-config.js"></script><script src="sync-core.js"></script><script src="sync-ui.js"></script><script src="manager-tile.js?v=manager-pin-7digit-v25"></script><script>
 // Set the exact published URLs here before uploading to GitHub Pages.
 // Recipe and Costing share one workspace.
 const IS_CLOUDFLARE=!location.hostname.endsWith('github.io');
+if(!IS_CLOUDFLARE)document.getElementById('onlineOrderingLink').href='https://russelljohnramosmicumao-arch.github.io/Kape-Barrio/online.html';
 const localPage=filename=>new URL(filename,location.href).href;
 const DEFAULT_LINKS=IS_CLOUDFLARE?{
  ordering:'https://kape-barrio.pages.dev/',
